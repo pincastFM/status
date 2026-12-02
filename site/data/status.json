@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-02T08:13:48.179Z",
+ "generatedAt": "2026-12-02T08:18:56.857Z",
  "intervalMinutes": 5,
  "staleAfterMinutes": 20,
  "checks": [
@@ -11,9 +11,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 310,
+   "ms": 286,
    "detail": "Answering",
-   "checkedAt": "2026-12-02T08:13:47.884Z"
+   "checkedAt": "2026-12-02T08:18:56.345Z"
   },
   {
    "id": "test-read",
@@ -22,9 +22,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 351,
+   "ms": 458,
    "detail": "Answering",
-   "checkedAt": "2026-12-02T08:13:47.959Z"
+   "checkedAt": "2026-12-02T08:18:56.541Z"
   },
   {
    "id": "id",
@@ -33,9 +33,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 354,
+   "ms": 382,
    "detail": "Answering",
-   "checkedAt": "2026-12-02T08:13:47.964Z"
+   "checkedAt": "2026-12-02T08:18:56.466Z"
   },
   {
    "id": "docs",
@@ -44,9 +44,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 508,
+   "ms": 757,
    "detail": "Answering",
-   "checkedAt": "2026-12-02T08:13:48.119Z"
+   "checkedAt": "2026-12-02T08:18:56.841Z"
   },
   {
    "id": "signin-clients",
@@ -55,9 +55,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 401,
-   "ms": 291,
+   "ms": 362,
    "detail": "Answering",
-   "checkedAt": "2026-12-02T08:13:47.903Z"
+   "checkedAt": "2026-12-02T08:18:56.447Z"
   },
   {
    "id": "dashboard",
@@ -66,9 +66,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 302,
-   "ms": 566,
+   "ms": 772,
    "detail": "Answering",
-   "checkedAt": "2026-12-02T08:13:48.179Z"
+   "checkedAt": "2026-12-02T08:18:56.857Z"
   },
   {
    "id": "mcp",
@@ -77,8 +77,8 @@
    "every": "run",
    "status": "down",
    "detail": "The address was not found",
-   "ms": 282,
-   "checkedAt": "2026-12-02T08:13:47.896Z"
+   "ms": 121,
+   "checkedAt": "2026-12-02T08:18:56.207Z"
   },
   {
    "id": "registry",
@@ -102,20 +102,6 @@
   }
  ],
  "history": [
-  {
-   "at": "2026-12-01T08:18:46.591Z",
-   "s": {
-    "apps": "u",
-    "test-read": "u",
-    "id": "u",
-    "docs": "u",
-    "signin-clients": "u",
-    "dashboard": "u",
-    "mcp": "d",
-    "registry": "d",
-    "webhook-lag": "x"
-   }
-  },
   {
    "at": "2026-12-01T08:23:43.961Z",
    "s": {
@@ -4122,6 +4108,20 @@
   },
   {
    "at": "2026-12-02T08:13:48.179Z",
+   "s": {
+    "apps": "u",
+    "test-read": "u",
+    "id": "u",
+    "docs": "u",
+    "signin-clients": "u",
+    "dashboard": "u",
+    "mcp": "d",
+    "registry": "d",
+    "webhook-lag": "x"
+   }
+  },
+  {
+   "at": "2026-12-02T08:18:56.857Z",
    "s": {
     "apps": "u",
     "test-read": "u",
