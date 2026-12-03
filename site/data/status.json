@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-03T18:08:53.848Z",
+ "generatedAt": "2026-12-03T18:13:45.855Z",
  "intervalMinutes": 5,
  "staleAfterMinutes": 20,
  "checks": [
@@ -11,9 +11,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 361,
+   "ms": 340,
    "detail": "Answering",
-   "checkedAt": "2026-12-03T18:08:44.171Z"
+   "checkedAt": "2026-12-03T18:13:45.087Z"
   },
   {
    "id": "test-read",
@@ -22,19 +22,20 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 413,
+   "ms": 386,
    "detail": "Answering",
-   "checkedAt": "2026-12-03T18:08:44.256Z"
+   "checkedAt": "2026-12-03T18:13:45.158Z"
   },
   {
    "id": "id",
    "name": "Sign-in server (id.pincast.fm)",
    "live": true,
    "every": "run",
-   "status": "down",
-   "detail": "No answer in 10 seconds",
-   "ms": 10000,
-   "checkedAt": "2026-12-03T18:08:53.844Z"
+   "status": "up",
+   "httpStatus": 200,
+   "ms": 503,
+   "detail": "Answering",
+   "checkedAt": "2026-12-03T18:13:45.275Z"
   },
   {
    "id": "docs",
@@ -43,29 +44,31 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 989,
+   "ms": 802,
    "detail": "Answering",
-   "checkedAt": "2026-12-03T18:08:44.835Z"
+   "checkedAt": "2026-12-03T18:13:45.575Z"
   },
   {
    "id": "signin-clients",
    "name": "Sign-in setup for apps",
    "live": true,
    "every": "run",
-   "status": "down",
-   "detail": "No answer in 10 seconds",
-   "ms": 10001,
-   "checkedAt": "2026-12-03T18:08:53.847Z"
+   "status": "up",
+   "httpStatus": 401,
+   "ms": 323,
+   "detail": "Answering",
+   "checkedAt": "2026-12-03T18:13:45.097Z"
   },
   {
    "id": "dashboard",
    "name": "Dashboard sign-in page",
    "live": true,
    "every": "run",
-   "status": "down",
-   "detail": "No answer in 10 seconds",
-   "ms": 10000,
-   "checkedAt": "2026-12-03T18:08:53.847Z"
+   "status": "up",
+   "httpStatus": 302,
+   "ms": 1080,
+   "detail": "Answering",
+   "checkedAt": "2026-12-03T18:13:45.855Z"
   },
   {
    "id": "mcp",
@@ -74,8 +77,8 @@
    "every": "run",
    "status": "down",
    "detail": "The address was not found",
-   "ms": 469,
-   "checkedAt": "2026-12-03T18:08:44.317Z"
+   "ms": 241,
+   "checkedAt": "2026-12-03T18:13:45.016Z"
   },
   {
    "id": "registry",
@@ -99,20 +102,6 @@
   }
  ],
  "history": [
-  {
-   "at": "2026-12-02T18:13:48.506Z",
-   "s": {
-    "apps": "u",
-    "test-read": "u",
-    "id": "u",
-    "docs": "u",
-    "signin-clients": "u",
-    "dashboard": "u",
-    "mcp": "d",
-    "registry": "d",
-    "webhook-lag": "x"
-   }
-  },
   {
    "at": "2026-12-02T18:18:47.015Z",
    "s": {
@@ -4126,6 +4115,20 @@
     "docs": "u",
     "signin-clients": "d",
     "dashboard": "d",
+    "mcp": "d",
+    "registry": "d",
+    "webhook-lag": "x"
+   }
+  },
+  {
+   "at": "2026-12-03T18:13:45.855Z",
+   "s": {
+    "apps": "u",
+    "test-read": "u",
+    "id": "u",
+    "docs": "u",
+    "signin-clients": "u",
+    "dashboard": "u",
     "mcp": "d",
     "registry": "d",
     "webhook-lag": "x"
