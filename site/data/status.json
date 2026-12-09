@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-09T15:38:44.801Z",
+ "generatedAt": "2026-12-09T15:43:54.574Z",
  "intervalMinutes": 5,
  "staleAfterMinutes": 20,
  "checks": [
@@ -11,9 +11,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 189,
+   "ms": 307,
    "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.032Z"
+   "checkedAt": "2026-12-09T15:43:44.843Z"
   },
   {
    "id": "test-read",
@@ -22,20 +22,19 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 236,
+   "ms": 342,
    "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.114Z"
+   "checkedAt": "2026-12-09T15:43:44.911Z"
   },
   {
    "id": "id",
    "name": "Sign-in server (id.pincast.fm)",
    "live": true,
    "every": "run",
-   "status": "up",
-   "httpStatus": 200,
-   "ms": 511,
-   "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.390Z"
+   "status": "down",
+   "detail": "No answer in 10 seconds",
+   "ms": 10001,
+   "checkedAt": "2026-12-09T15:43:54.571Z"
   },
   {
    "id": "docs",
@@ -44,31 +43,29 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 635,
+   "ms": 922,
    "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.516Z"
+   "checkedAt": "2026-12-09T15:43:45.493Z"
   },
   {
    "id": "signin-clients",
    "name": "Sign-in setup for apps",
    "live": true,
    "every": "run",
-   "status": "up",
-   "httpStatus": 401,
-   "ms": 639,
-   "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.521Z"
+   "status": "down",
+   "detail": "No answer in 10 seconds",
+   "ms": 10000,
+   "checkedAt": "2026-12-09T15:43:54.572Z"
   },
   {
    "id": "dashboard",
    "name": "Dashboard sign-in page",
    "live": true,
    "every": "run",
-   "status": "up",
-   "httpStatus": 302,
-   "ms": 917,
-   "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.801Z"
+   "status": "down",
+   "detail": "No answer in 10 seconds",
+   "ms": 10001,
+   "checkedAt": "2026-12-09T15:43:54.574Z"
   },
   {
    "id": "mcp",
@@ -77,9 +74,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 542,
+   "ms": 744,
    "detail": "Answering",
-   "checkedAt": "2026-12-09T15:38:44.426Z"
+   "checkedAt": "2026-12-09T15:43:45.318Z"
   },
   {
    "id": "registry",
@@ -103,20 +100,6 @@
   }
  ],
  "history": [
-  {
-   "at": "2026-12-08T15:43:50.752Z",
-   "s": {
-    "apps": "u",
-    "test-read": "u",
-    "id": "u",
-    "docs": "u",
-    "signin-clients": "u",
-    "dashboard": "u",
-    "mcp": "d",
-    "registry": "d",
-    "webhook-lag": "x"
-   }
-  },
   {
    "at": "2026-12-08T15:48:45.173Z",
    "s": {
@@ -4130,6 +4113,20 @@
     "docs": "u",
     "signin-clients": "u",
     "dashboard": "u",
+    "mcp": "u",
+    "registry": "u",
+    "webhook-lag": "x"
+   }
+  },
+  {
+   "at": "2026-12-09T15:43:54.574Z",
+   "s": {
+    "apps": "u",
+    "test-read": "u",
+    "id": "d",
+    "docs": "u",
+    "signin-clients": "d",
+    "dashboard": "d",
     "mcp": "u",
     "registry": "u",
     "webhook-lag": "x"
