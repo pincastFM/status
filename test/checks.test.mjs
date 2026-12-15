@@ -29,7 +29,7 @@ const GOOD = {
   dashboard: [302, 'text/plain', '', { Location: 'https://id.pincast.fm/oidc/auth?client_id=x' }],
   mcp: [200, 'text/event-stream', 'event: message\ndata: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","serverInfo":{"name":"Pincast","version":"0.1.0"}}}\n\n'],
   registry: [200, 'application/json', '{"servers":[{"server":{"name":"fm.pincast/mcp"}}],"metadata":{"count":1}}'],
-  'webhook-lag': [200, 'application/json', '{"lagSeconds":12}'],
+  'webhook-lag': [200, 'application/json', '{"ok":true,"ready":true,"duePending":2,"oldestDueAgeSeconds":40,"degraded":false,"checkedAt":"2026-12-15T23:22:30.673Z"}'],
 }
 
 let server
@@ -44,6 +44,12 @@ before(async () => {
     if (mode === 'hang') return // never answers
     if (mode === 'error') { res.writeHead(503, { 'Content-Type': 'text/plain' }); return res.end('down') }
     if (mode === 'wrong') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('{"nope":true}') }
+    if (mode === 'late' || mode === 'unready') {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      return res.end(JSON.stringify(mode === 'late'
+        ? { ok: true, ready: true, duePending: 7, oldestDueAgeSeconds: 420, degraded: true, checkedAt: '2026-12-15T23:22:30.673Z' }
+        : { ok: true, ready: false, duePending: 0, oldestDueAgeSeconds: 0, degraded: false, checkedAt: '2026-12-15T23:22:30.673Z' }))
+    }
     const [status, type, body, extra] = GOOD[id]
     if (id === 'test-read' && req.headers['x-pincast-key'] !== KEY) {
       res.writeHead(401, { 'Content-Type': 'application/json' })
@@ -97,7 +103,7 @@ test('the real addresses are the ones on the page plan', () => {
   assert.equal(urls.apps, 'https://api.pincast.fm/v1/apps')
   assert.equal(urls.id, 'https://id.pincast.fm/oidc/.well-known/openid-configuration')
   assert.equal(urls.mcp, 'https://mcp.pincast.fm/mcp')
-  assert.equal(urls['webhook-lag'], null)
+  assert.equal(urls['webhook-lag'], 'https://api.pincast.fm/webhooks/health')
 })
 
 test('test-read: no key means "not set", and no request goes out', async () => {
@@ -131,14 +137,28 @@ test('test-read: the key goes in the header and never in a result', async () => 
   assert.ok(!JSON.stringify(status).includes(KEY.slice(9)))
 })
 
-test('webhook-lag stays off and calls nothing', async () => {
+test('webhook-lag: red when deliveries run late, with the wait in minutes', async () => {
   const check = CHECKS.find((c) => c.id === 'webhook-lag')
-  const r = await probe(check, { env: ENV, timeoutMs: TIMEOUT })
-  assert.equal(r.status, 'disabled')
+  const r = await probe(at(check, local('late', check)), { env: ENV, timeoutMs: TIMEOUT })
+  assert.equal(r.status, 'down')
+  assert.match(r.detail, /running late .*7 minutes/)
+})
+
+test('webhook-lag: red when the sender has no tables to read', async () => {
+  const check = CHECKS.find((c) => c.id === 'webhook-lag')
+  const r = await probe(at(check, local('unready', check)), { env: ENV, timeoutMs: TIMEOUT })
+  assert.equal(r.status, 'down')
+  assert.match(r.detail, /tables/)
+})
+
+test('webhook-lag is live and on, so a failure shows as down', () => {
+  const check = CHECKS.find((c) => c.id === 'webhook-lag')
+  assert.equal(check.live, true)
+  assert.notEqual(check.enabled, false)
 })
 
 test('mcp and registry are marked not live yet', () => {
-  for (const id of ['mcp', 'registry', 'webhook-lag']) assert.equal(CHECKS.find((c) => c.id === id).live, false)
+  for (const id of ['mcp', 'registry']) assert.equal(CHECKS.find((c) => c.id === id).live, false)
 })
 
 test('the registry check runs once a day', async () => {

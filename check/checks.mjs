@@ -178,19 +178,25 @@ export const CHECKS = [
     },
   },
   {
-    // A slot for the webhook sender's lag. It stays off until webhooks go live (unit W2),
-    // when this gets the address of the sender's small public health answer.
+    // The webhook sender's public health answer (live 2026-12-15). It holds only queue
+    // totals: whether the sender can read its tables (ready), how many deliveries are due
+    // (duePending), how long the oldest due one has waited (oldestDueAgeSeconds), and
+    // degraded once that wait passes the sender's own 5-minute line. No app or address.
     id: 'webhook-lag',
     name: 'Webhook delivery',
-    url: null,
-    live: false,
+    url: 'https://api.pincast.fm/webhooks/health',
+    live: true,
     every: 'run',
-    enabled: false,
     accept(res, text) {
+      if (res.status === 503) return "The sender couldn't read its queue"
       if (res.status !== 200) return `Answered HTTP ${res.status}`
       const body = json(text)
-      if (!body || typeof body.lagSeconds !== 'number') return "The answer didn't give the lag"
-      return body.lagSeconds <= 300 ? null : 'Webhooks are running late'
+      if (!body || body.ok !== true || typeof body.oldestDueAgeSeconds !== 'number' || typeof body.degraded !== 'boolean') {
+        return "The answer wasn't the webhook health"
+      }
+      if (body.ready !== true) return "The sender's tables aren't set up"
+      if (body.degraded) return `Webhooks are running late (the oldest has waited ${Math.round(body.oldestDueAgeSeconds / 60)} minutes)`
+      return null
     },
   },
 ]
