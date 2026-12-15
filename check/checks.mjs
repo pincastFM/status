@@ -139,7 +139,7 @@ export const CHECKS = [
     id: 'mcp',
     name: 'MCP server',
     url: 'https://mcp.pincast.fm/mcp',
-    live: false,
+    live: true,
     every: 'run',
     request() {
       return {
@@ -167,7 +167,7 @@ export const CHECKS = [
     id: 'registry',
     name: 'MCP Registry listing',
     url: 'https://registry.modelcontextprotocol.io/v0.1/servers?search=fm.pincast/mcp',
-    live: false,
+    live: true,
     every: 'day',
     accept(res, text) {
       if (res.status !== 200) return `Answered HTTP ${res.status}`

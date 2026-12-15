@@ -14,8 +14,8 @@ The checks run on GitHub's machines, so the page keeps working when one of our o
 | Docs | docs.pincast.fm answers with its home page |
 | Sign-in setup for apps | The service refuses an unsigned call in its own words, which proves it's running. The call names a made-up test app, so nothing real is touched |
 | Dashboard sign-in page | pincast.fm/sign-in sends people on to id.pincast.fm |
-| MCP server | `https://mcp.pincast.fm/mcp` answers an MCP `initialize`. Shows "Not live yet" until it launches |
-| MCP Registry listing | Once a day, the registry's search lists `fm.pincast/mcp`. Shows "Not live yet" until it's published |
+| MCP server | `https://mcp.pincast.fm/mcp` answers an MCP `initialize` |
+| MCP Registry listing | Once a day, the registry's search lists `fm.pincast/mcp` |
 | Webhook delivery | `GET https://api.pincast.fm/webhooks/health` answers 200 with the sender's queue totals, its tables are set up, and the oldest due delivery has waited under 5 minutes |
 
 Each call gives up after 10 seconds. A service that doesn't answer, answers with an error, or answers with the wrong thing shows as down.
@@ -41,6 +41,6 @@ To see the page, serve the `site` folder with any static server, for example `py
 
 ## Changing a check
 
-The checks live in `check/checks.mjs`, one entry each. When the MCP server goes live, set its `live` to `true` so a failure shows as down.
+The checks live in `check/checks.mjs`, one entry each. Give a new check `live: false` until its service goes live, so a failure reads "Not live yet", then set it to `true` so a failure shows as down.
 
 The page is `site/index.html`, one file with no build step. Nothing secret goes in this repo or on the page: no key, no token and no private address.

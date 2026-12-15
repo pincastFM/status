@@ -157,8 +157,8 @@ test('webhook-lag is live and on, so a failure shows as down', () => {
   assert.notEqual(check.enabled, false)
 })
 
-test('mcp and registry are marked not live yet', () => {
-  for (const id of ['mcp', 'registry']) assert.equal(CHECKS.find((c) => c.id === id).live, false)
+test('mcp and registry are live, so a failure shows as down', () => {
+  for (const id of ['mcp', 'registry']) assert.equal(CHECKS.find((c) => c.id === id).live, true)
 })
 
 test('the registry check runs once a day', async () => {
