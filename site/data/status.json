@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-15T23:23:44.526Z",
+ "generatedAt": "2026-12-15T23:25:05.761Z",
  "intervalMinutes": 5,
  "staleAfterMinutes": 20,
  "checks": [
@@ -11,9 +11,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 278,
+   "ms": 83,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:43.914Z"
+   "checkedAt": "2026-12-15T23:25:05.577Z"
   },
   {
    "id": "test-read",
@@ -22,9 +22,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 280,
+   "ms": 160,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:43.948Z"
+   "checkedAt": "2026-12-15T23:25:05.678Z"
   },
   {
    "id": "id",
@@ -33,9 +33,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 296,
+   "ms": 71,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:43.965Z"
+   "checkedAt": "2026-12-15T23:25:05.590Z"
   },
   {
    "id": "docs",
@@ -44,9 +44,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 856,
+   "ms": 241,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:44.526Z"
+   "checkedAt": "2026-12-15T23:25:05.761Z"
   },
   {
    "id": "signin-clients",
@@ -55,9 +55,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 401,
-   "ms": 264,
+   "ms": 55,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:43.935Z"
+   "checkedAt": "2026-12-15T23:25:05.576Z"
   },
   {
    "id": "dashboard",
@@ -66,25 +66,25 @@
    "every": "run",
    "status": "up",
    "httpStatus": 302,
-   "ms": 539,
+   "ms": 184,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:44.211Z"
+   "checkedAt": "2026-12-15T23:25:05.706Z"
   },
   {
    "id": "mcp",
    "name": "MCP server",
-   "live": false,
+   "live": true,
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 530,
+   "ms": 89,
    "detail": "Answering",
-   "checkedAt": "2026-12-15T23:23:44.203Z"
+   "checkedAt": "2026-12-15T23:25:05.612Z"
   },
   {
    "id": "registry",
    "name": "MCP Registry listing",
-   "live": false,
+   "live": true,
    "every": "day",
    "status": "up",
    "httpStatus": 200,
@@ -95,28 +95,16 @@
   {
    "id": "webhook-lag",
    "name": "Webhook delivery",
-   "live": false,
+   "live": true,
    "every": "run",
-   "status": "disabled",
-   "detail": "Starts when this service goes live",
-   "checkedAt": null
+   "status": "up",
+   "httpStatus": 200,
+   "ms": 112,
+   "detail": "Answering",
+   "checkedAt": "2026-12-15T23:25:05.636Z"
   }
  ],
  "history": [
-  {
-   "at": "2026-12-14T23:28:44.449Z",
-   "s": {
-    "apps": "u",
-    "test-read": "u",
-    "id": "u",
-    "docs": "u",
-    "signin-clients": "u",
-    "dashboard": "u",
-    "mcp": "u",
-    "registry": "u",
-    "webhook-lag": "x"
-   }
-  },
   {
    "at": "2026-12-14T23:33:54.493Z",
    "s": {
@@ -4133,6 +4121,20 @@
     "mcp": "u",
     "registry": "u",
     "webhook-lag": "x"
+   }
+  },
+  {
+   "at": "2026-12-15T23:25:05.761Z",
+   "s": {
+    "apps": "u",
+    "test-read": "u",
+    "id": "u",
+    "docs": "u",
+    "signin-clients": "u",
+    "dashboard": "u",
+    "mcp": "u",
+    "registry": "u",
+    "webhook-lag": "u"
    }
   }
  ]
