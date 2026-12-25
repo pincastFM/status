@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T22:33:56.416Z",
+ "generatedAt": "2026-12-25T22:38:48.771Z",
  "intervalMinutes": 5,
  "staleAfterMinutes": 20,
  "checks": [
@@ -11,9 +11,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 364,
+   "ms": 272,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:46.753Z"
+   "checkedAt": "2026-12-25T22:38:48.060Z"
   },
   {
    "id": "test-read",
@@ -22,9 +22,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 417,
+   "ms": 366,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:46.831Z"
+   "checkedAt": "2026-12-25T22:38:48.187Z"
   },
   {
    "id": "id",
@@ -33,19 +33,20 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 347,
+   "ms": 500,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:46.763Z"
+   "checkedAt": "2026-12-25T22:38:48.322Z"
   },
   {
    "id": "docs",
    "name": "Docs (docs.pincast.fm)",
    "live": true,
    "every": "run",
-   "status": "down",
-   "detail": "No answer in 10 seconds",
-   "ms": 10000,
-   "checkedAt": "2026-12-25T22:33:56.416Z"
+   "status": "up",
+   "httpStatus": 200,
+   "ms": 778,
+   "detail": "Answering",
+   "checkedAt": "2026-12-25T22:38:48.601Z"
   },
   {
    "id": "signin-clients",
@@ -54,9 +55,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 401,
-   "ms": 319,
+   "ms": 675,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:46.736Z"
+   "checkedAt": "2026-12-25T22:38:48.499Z"
   },
   {
    "id": "dashboard",
@@ -65,9 +66,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 302,
-   "ms": 741,
+   "ms": 802,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:47.160Z"
+   "checkedAt": "2026-12-25T22:38:48.628Z"
   },
   {
    "id": "mcp",
@@ -76,9 +77,9 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 680,
+   "ms": 945,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:47.099Z"
+   "checkedAt": "2026-12-25T22:38:48.771Z"
   },
   {
    "id": "registry",
@@ -98,26 +99,12 @@
    "every": "run",
    "status": "up",
    "httpStatus": 200,
-   "ms": 482,
+   "ms": 755,
    "detail": "Answering",
-   "checkedAt": "2026-12-25T22:33:46.903Z"
+   "checkedAt": "2026-12-25T22:38:48.583Z"
   }
  ],
  "history": [
-  {
-   "at": "2026-12-24T22:38:49.392Z",
-   "s": {
-    "apps": "u",
-    "test-read": "u",
-    "id": "u",
-    "docs": "u",
-    "signin-clients": "u",
-    "dashboard": "u",
-    "mcp": "u",
-    "registry": "u",
-    "webhook-lag": "u"
-   }
-  },
   {
    "at": "2026-12-24T22:43:48.251Z",
    "s": {
@@ -4129,6 +4116,20 @@
     "test-read": "u",
     "id": "u",
     "docs": "d",
+    "signin-clients": "u",
+    "dashboard": "u",
+    "mcp": "u",
+    "registry": "u",
+    "webhook-lag": "u"
+   }
+  },
+  {
+   "at": "2026-12-25T22:38:48.771Z",
+   "s": {
+    "apps": "u",
+    "test-read": "u",
+    "id": "u",
+    "docs": "u",
     "signin-clients": "u",
     "dashboard": "u",
     "mcp": "u",
