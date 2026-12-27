@@ -15,7 +15,7 @@ The checks run on GitHub's machines, so the page keeps working when one of our o
 | Sign-in setup for apps | The service refuses an unsigned call in its own words, which proves it's running. The call names a made-up test app, so nothing real is touched |
 | Dashboard sign-in page | pincast.fm/sign-in sends people on to id.pincast.fm |
 | MCP server | `https://mcp.pincast.fm/mcp` answers an MCP `initialize` |
-| MCP Registry listing | Once a day, the registry's search lists `fm.pincast/mcp` |
+| MCP Registry listing | Once a day, the registry's search lists `fm.pincast/mcp`. After a failure, every run asks again until it does |
 | Webhook delivery | `GET https://api.pincast.fm/webhooks/health` answers 200 with the sender's queue totals, its tables are set up, and the oldest due delivery has waited under 5 minutes |
 
 Each call gives up after 10 seconds. A service that doesn't answer, answers with an error, or answers with the wrong thing shows as down.

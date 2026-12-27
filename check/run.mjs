@@ -101,14 +101,15 @@ export async function probe(check, { env = process.env, timeoutMs = DEFAULT_TIME
   }
 }
 
-// All checks in parallel. A daily check reuses its last result until a day has passed.
+// All checks in parallel. A daily check reuses its last good result until a day has passed. A failure is
+// asked again on the next run, so one bad answer doesn't read as a day of being down.
 export async function runAll(checks, { previous = null, forceDaily = false, ...opts } = {}) {
   const now = opts.now ? opts.now() : new Date()
   const before = new Map(((previous && previous.checks) || []).map((c) => [c.id, c]))
   return Promise.all(
     checks.map(async (check) => {
       const last = before.get(check.id)
-      const fresh = last && last.checkedAt && now - new Date(last.checkedAt) < DAILY_MS
+      const fresh = last && last.status === 'up' && last.checkedAt && now - new Date(last.checkedAt) < DAILY_MS
       if (check.every === 'day' && !forceDaily && fresh && check.enabled !== false) {
         return { ...last, name: check.name, live: check.live !== false }
       }

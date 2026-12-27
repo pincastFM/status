@@ -7,6 +7,7 @@
 
 import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import http from 'node:http'
 import net from 'node:net'
 import { CHECKS } from '../check/checks.mjs'
@@ -176,6 +177,32 @@ test('the registry check runs once a day', async () => {
   assert.notEqual(forced[0].checkedAt, t0.toISOString())
   await runAll([check], { previous: prev, env: ENV, timeoutMs: TIMEOUT, now: () => new Date(t0.getTime() + 24 * 3600e3) })
   assert.equal(seen.length, count + 2)
+})
+
+test('one failed daily check is asked again on the next run, so it shows down once and not all day', async () => {
+  const check = CHECKS.find((c) => c.id === 'registry')
+  const t0 = Date.parse('2026-12-27T00:00:00Z')
+  let previous = null
+  let calls = 0
+  let down = 0
+  for (let i = 0; i < HISTORY_RUNS; i++) {
+    const count = seen.length
+    const now = () => new Date(t0 + i * 300e3)
+    const results = await runAll([at(check, local(i === 0 ? 'error' : 'good', check))], { previous, env: ENV, timeoutMs: TIMEOUT, now })
+    calls += seen.length - count
+    if (results[0].status === 'down') down++
+    previous = buildStatus(results, previous, now().toISOString())
+  }
+  assert.equal(down, 1, 'runs that show it down')
+  assert.equal(calls, 3, 'the failure, a good answer on the next run, and the next check 23 hours after that')
+  assert.equal(previous.history.filter((h) => h.s.registry === 'd').length, 1)
+})
+
+test('the workflow: each action is one full commit with its version named', () => {
+  const text = readFileSync(new URL('../.github/workflows/checks.yml', import.meta.url), 'utf8')
+  const uses = text.split('\n').filter((l) => /\buses:/.test(l))
+  assert.equal(uses.length, 4)
+  for (const line of uses) assert.match(line, /uses: [\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/, line)
 })
 
 test('history keeps the last 24 hours of runs', () => {
